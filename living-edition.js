@@ -34,12 +34,28 @@
   if(stage&&object&&mesh&&face&&slider&&out&&toggle&&"ResizeObserver" in window){
     const N=26;const strips=[];
     for(let i=0;i<N;i++){let strip=document.createElement("div"),copy=face.cloneNode(true);strip.className="paper-strip";copy.className="paper-face";strip.append(copy);mesh.append(strip);strips.push({strip,copy});}
-    let value=.28,manual=false,drag=null,raf=0;
-    const paint=()=>{
-      raf=0;const w=object.clientWidth,h=object.clientHeight;
+    let value=.28,target=value,manual=false,drag=null,raf=0,lastFrame=0;
+    let w=0,h=0,step=0;
+    const overlap=.75,shadow=$(".paper-shadow",stage);
+    const measure=()=>{
+      w=object.clientWidth;h=object.clientHeight;step=w/N;
+      // Percent padding belongs to the full printed sheet, not each narrow strip.
+      const style=getComputedStyle(face);
+      const padding=[style.paddingTop,style.paddingRight,style.paddingBottom,style.paddingLeft].join(" ");
+      strips.forEach(({strip,copy},i)=>{
+        strip.style.width=(step+overlap)+"px";strip.style.left=((w-step-overlap)/2)+"px";
+        copy.style.width=w+"px";copy.style.height=h+"px";
+        copy.style.left=(-i*step+overlap/2)+"px";copy.style.padding=padding;
+      });
+    };
+    const paint=(time)=>{
+      raf=0;
       if(!w||!h)return;
-      const fold=motion()?1-value:0;
-      const step=w/N;
+      const dt=lastFrame?Math.min(64,time-lastFrame):16.7;
+      lastFrame=time;
+      value=motion()?value+(target-value)*(1-Math.exp(-dt/105)):target;
+      if(Math.abs(target-value)<.0005)value=target;
+      const fold=1-value;
       // Center crease with subtly asymmetric curl and a continuous tangent.
       let points=[{x:0,z:0}], angles=[];
       for(let i=0;i<N;i++){
@@ -51,27 +67,28 @@
       strips.forEach(({strip,copy},i)=>{
         const a=angles[i],p=points[i],q=points[i+1];
         const x=(p.x+q.x)/2-centerX,z=(p.z+q.z)/2-centerZ;
-        strip.style.width=(step+.8)+"px";strip.style.left=(w/2-step/2)+"px";
         strip.style.transform="translate3d("+x+"px,0,"+z+"px) rotateY("+a+"rad)";
-        strip.style.setProperty("--shade",String(.18+Math.abs(a)*.43));
-        copy.style.width=w+"px";copy.style.height=h+"px";copy.style.left=(-i*step)+"px";
+        strip.style.setProperty("--shade",String(Math.max(0,.025+Math.sin(a)*.055+Math.abs(a)*.055)));
       });
+      if(shadow){shadow.style.transform="rotate(-6deg) scaleX("+(.76+value*.24)+")";shadow.style.opacity=String(.65+value*.35);}
       object.classList.add("is-mesh");
+      if(value!==target)queue();else lastFrame=0;
     };
     const queue=()=>{if(!raf)raf=requestAnimationFrame(paint)};
-    const set=(v)=>{value=Math.min(1,Math.max(0,v));slider.value=String(Math.round(value*100));out.value=slider.value+"%";toggle.textContent=value>.85?"Fold again ↗":"Unfold ↗";queue();};
-    const sync=()=>{if(!motion()){set(1);slider.disabled=true;toggle.disabled=true;}else{slider.disabled=false;toggle.disabled=false;queue();}};
-    $(".fold-controls").hidden=false;slider.addEventListener("input",()=>{manual=true;set(Number(slider.value)/100)});
-    toggle.addEventListener("click",()=>{manual=true;set(value>.85?.18:1)});
+    const set=(v,immediate=false)=>{target=Math.min(1,Math.max(0,v));if(immediate||!motion())value=target;slider.value=String(Math.round(target*100));out.value=slider.value+"%";toggle.textContent=target>.85?"Fold again ↗":"Unfold ↗";queue();};
+    // Reduced motion stops automatic movement; deliberate controls still work instantly.
+    const sync=()=>{if(!motion()){drag=null;stage.classList.remove("is-dragging");set(manual?target:1,true);}else queue();};
+    $(".fold-controls").hidden=false;slider.addEventListener("input",()=>{manual=true;set(Number(slider.value)/100,true)});
+    toggle.addEventListener("click",()=>{manual=true;set(target>.85?.18:1)});
     stage.addEventListener("pointerdown",e=>{if(!motion()||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,v:value,active:false};});
-    stage.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.active&&Math.abs(dx)>7&&Math.abs(dx)>Math.abs(dy)){drag.active=true;manual=true;stage.setPointerCapture(e.pointerId);stage.classList.add("is-dragging");}if(drag.active)set(drag.v+dx/Math.max(150,stage.clientWidth*.7));});
+    stage.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.active&&Math.abs(dx)>7&&Math.abs(dx)>Math.abs(dy)){drag.active=true;manual=true;stage.setPointerCapture(e.pointerId);stage.classList.add("is-dragging");}if(drag.active)set(drag.v+dx/Math.max(150,stage.clientWidth*.7),true);});
     const release=()=>{drag=null;stage.classList.remove("is-dragging")};
     stage.addEventListener("pointerup",release);stage.addEventListener("pointercancel",release);stage.addEventListener("lostpointercapture",release);
     const scroll=()=>{if(manual||!motion())return;const r=stage.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;set(.18+.82*Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight*.75))));};
     window.addEventListener("scroll",scroll,{passive:true});
-    new ResizeObserver(queue).observe(object);
+    new ResizeObserver(()=>{measure();queue();}).observe(object);
     reduced.addEventListener("change",sync);new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:["data-motion"]});
-    sync();scroll();
+    measure();sync();scroll();
   }
   const files=$("#hack-files"), controls=$(".hack-controls"), search=$("#hack-search"), chain=$("#hack-chain"), status=$("#hack-status"), sync=$("#hack-sync");
   if(files&&controls&&search&&chain&&status&&sync){

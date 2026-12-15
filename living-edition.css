@@ -23,7 +23,8 @@
 .paper-object.is-mesh .paper-fallback{visibility:hidden}
 .paper-strip{position:absolute;top:0;height:100%;overflow:hidden;transform-style:preserve-3d;backface-visibility:visible;transform-origin:50% 50%;background:#e7d8b8;box-shadow:0 1px 0 #b9a47c}
 .paper-strip .paper-face{position:absolute;top:0;max-width:none;box-shadow:none}
-.paper-strip::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#472d1022,transparent 70%);opacity:var(--shade,.4)}
+.paper-strip::after{content:"";position:absolute;inset:0;pointer-events:none;background:#472d10;opacity:var(--shade,.025)}
+.paper-stage{cursor:grab;user-select:none}
 .paper-stage.is-dragging{cursor:grabbing}
 .fold-controls{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin-top:.75rem;font:11px 'Special Elite',monospace}
 .fold-controls label{font-weight:bold}
