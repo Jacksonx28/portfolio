@@ -1,6 +1,6 @@
 # The Lagos Correspondent
 
-Israel Olanrewaju Amoo’s newspaper portfolio. Static HTML, CSS, and browser JavaScript; no build step or server required. The masthead, typefaces, ink palette, and newspaper identity carry through a quieter, more visual edition.
+Israel Jackson’s newspaper portfolio. Static HTML, CSS, and browser JavaScript; no build step or server required. The masthead, typefaces, ink palette, and newspaper identity carry through a quieter, more visual edition.
 
 ## Fresh off the press
 
