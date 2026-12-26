@@ -1,39 +1,42 @@
 # Israel Jackson — Portfolio
 
-A product-focused portfolio for Israel Jackson: frontend engineer, technical writer, and Lagos-based builder.
+[serjackson.xyz](https://serjackson.xyz) showcases my product design, full-stack engineering and technical writing from Lagos, Nigeria.
 
-React 19, Vite, TypeScript, Tailwind CSS 4, Motion 12, shadcn/ui patterns with Radix Dialog, and Lucide icons.
+## Run locally
 
-## Develop
+Use Node.js 22.13 or newer.
 
 ```sh
 npm ci
 npm run dev
 ```
 
+The app uses React 19, TypeScript, Vite, Tailwind CSS 4, Motion, shadcn/ui components with Radix Dialog and Lucide icons.
+
+## Add a project
+
+Edit the `projects` array in **`app/src/data/projects.ts`**. Copy a similar entry and give it a unique, stable `id`. This also gives the project a direct link such as [#project-payoutlatch](https://serjackson.xyz/#project-payoutlatch).
+
+- Write a one-sentence description. The detail view shows the problem, solution, role, year, status and tools.
+- Put a WebP screenshot in `public/previews/`. Use its filename without the extension for `image`. Set `url` to the live site and `repo` to the name of a public Jacksonx28 repository. Leave unavailable fields out.
+- Set `featured: true` to appear on the homepage. The order follows the array. The current six are Caparra, Sentenza, Community Pulse, SupplyNaira, Cuota and NANDorRefund.
+- Set `hackathon` to a number to control the order under [Hackathons](https://serjackson.xyz/#hackathons). PayoutLatch and BackNext come first. Set `client: true` for [Clients](https://serjackson.xyz/#clients). Projects can belong to more than one group.
+- All projects appear in [All](https://serjackson.xyz/#all-builds). The grid shows six at a time. The list shows all results. Search covers project names, topics, status, descriptions and tools.
+
+## Other updates
+
+- Edit `articles` in the same data file for Medium posts and X threads. Saved links stay in the visitor’s browser.
+- Update the intro and glass navigation in `app/src/components/intro.tsx`. Work history, toolkit, writing and contact are in `app/src/App.tsx`. The toolkit requests the public repository count from GitHub when opened.
+- Change colors and fonts in `app/src/styles.css`. The site bundles WOFF2 files with licenses in `public/font-licenses.txt`. Replace the portrait, CV, favicon and social preview in `public/`.
+- The interactive computer, Lagos illustration and three demos live in `computer.tsx`, `lagoon.tsx` and `product-lab.tsx` under `app/src/components/`. The demos use example amounts and never move funds.
+- Press Ctrl+K or Cmd+K to find sections or projects. Tab through results, Enter to open, Escape to close. The site respects reduced motion preferences.
+
 ## Build and publish
 
 ```sh
+npm run check
 npm run build
+npm run preview
 ```
 
-The source is in `app/`. Vite builds to `dist/`. The build script also copies the compiled site into the repository root to preserve the existing GitHub Pages **main / root** publishing setup, plus the Cloudflare static-assets deployment. Commit source and generated files together. No hosting settings changes are required.
-
-`portfolio.html`, `writing.html`, and `notices.html` remain available and lead to their corresponding sections. Keep the CV and portrait in `public/`. The deployed CV is `israel-jackson-cv.pdf`.
-
-## Add a product or hackathon
-
-Edit **`app/src/data/projects.ts`**. Add the name, description, live URL, public repository slug, status, technologies, problem, and approach. Put a current screenshot in `public/previews/` as WebP, and reference its filename without the extension in `image`.
-
-The first six entries are featured products. Keep the requested order: Caparra, Sentenza, Community Pulse, SupplyNaira, Cuota, NANDorRefund. Hackathon entries use a `tag` starting with `Hackathon`. They appear in the explorer's Hackathons filter and in the dedicated build-lab section. The featured limit and labels can be changed in `main.tsx` when expanding the collection.
-
-The product lab in `app/src/components/product-lab.tsx` is an illustrative interface demonstration, not a protocol simulation. It never connects wallets or sends transactions.
-
-## Content and accessibility
-
-- Profile, experience, contact links, and CV come from Israel's supplied portfolio.
-- Product previews are screenshots of the actual public apps; testnet/devnet/demo statuses are explicit.
-- GitHub public repository count updates from the unauthenticated public API with a dated fallback.
-- Testimonials, client quotes, GitHub stars and contribution counts are not invented.
-- Dialogs support keyboard focus, Escape and focus restoration. Featured-product tabs support arrow keys, Home and End. Motion respects reduced-motion preferences.
-- CV download, email links, copy email, mobile navigation, command palette (Ctrl/Cmd K), project filters/search, and product-lab states are functional.
+The build writes to `dist/` and copies the compiled site to the repository root for GitHub Pages and Cloudflare static hosting. Commit source and generated files together. Keep the root `CNAME` for the custom domain. The existing `portfolio.html`, `writing.html` and `notices.html` addresses open Projects, Writing and Contact respectively.
