@@ -2,22 +2,16 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, MotionConfig } from "motion/react";
 import {
   ArrowUpRight,
-  ArrowRight,
-  ArrowLeftRight,
   Github,
   Linkedin,
   Mail,
   Code2,
-  Braces,
-  Layers3,
-  Database,
-  Globe2,
   Copy,
   Check,
   Search,
   ChevronRight,
-  Cpu,
-  GitBranch,
+  ChevronDown,
+  Bookmark,
 } from "lucide-react";
 import { Button } from "./components/ui/button";
 import {
@@ -26,11 +20,11 @@ import {
   DialogTitle,
   DialogDescription,
 } from "./components/ui/dialog";
-import { projects, products, hackathons, articles } from "./data/projects";
+import { projects, featured, articles } from "./data/projects";
 import { ProductLab } from "./components/product-lab";
 import { Header, Hero, Brand, nav } from "./components/intro";
-import { Featured, ProjectDetails } from "./components/gallery";
-import { Tag, SectionHead, reveal } from "./components/section";
+import { Featured } from "./components/gallery";
+import { SectionHead, reveal } from "./components/section";
 const email = "israeljackson854@gmail.com";
 const github = "https://github.com/Jacksonx28";
 const iconProps = { size: 18, "aria-hidden": true as const };
@@ -68,17 +62,17 @@ function InteractiveTerminal() {
                     <span className="syntax-blue">israel</span> = {"{"}
                   </div>
                   <div className="indent">
-                    role: <span className="green">'Frontend engineer'</span>,
+                    role: <span className="green">'Full-stack engineer'</span>,
                   </div>
                   <div className="indent">
-                    also: <span className="green">'Technical writer'</span>,
+                    also: <span className="green">'Product designer'</span>,
                   </div>
                   <div className="indent">
                     stack: [<span className="green">'React'</span>,{" "}
                     <span className="green">'TypeScript'</span>],
                   </div>
                   <div className="indent">
-                    focus: <span className="green">'Useful products'</span>,
+                    focus: <span className="green">'Payments & Web3'</span>,
                   </div>
                   <div className="indent">
                     available: <span className="syntax-purple">true</span>
@@ -90,33 +84,29 @@ function InteractiveTerminal() {
                 </>
               ) : mode === "projects" ? (
                 <>
-                  <div className="comment">
-                    // shipping ideas into interfaces
-                  </div>
+                  <div className="comment">// open a project</div>
                   <div>
                     <span className="syntax-purple">const</span>{" "}
                     <span className="syntax-blue">products</span> = [
                   </div>
-                  {products.slice(0, 6).map((p, i) => (
+                  {featured.map((p, i) => (
                     <div key={p.id} className="indent">
                       <a
-                        href={p.url}
-                        target="_blank"
+                        href={p.url ?? "#project-" + p.id}
+                        target={p.url ? "_blank" : undefined}
                         rel="noreferrer"
                         className="terminal-product"
                       >
                         '<span className="green">{p.name}</span>'
                       </a>
-                      {i < 5 ? "," : ""}
+                      {i < featured.length - 1 ? "," : ""}
                     </div>
                   ))}
                   <div>];</div>
                 </>
               ) : (
                 <>
-                  <div className="comment">
-                    // let’s make the next thing useful.
-                  </div>
+                  <div className="comment">// reach me in Lagos</div>
                   <div>
                     <span className="syntax-purple">await</span>{" "}
                     <span className="syntax-blue">startConversation</span>({"{"}
@@ -159,128 +149,43 @@ function InteractiveTerminal() {
     </motion.div>
   );
 }
-const stacks = [
-  {
-    category: "Frontend",
-    icon: Code2,
-    items: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "JavaScript",
-      "Tailwind CSS",
-      "HTML & CSS",
-    ],
-  },
-  {
-    category: "Data & tooling",
-    icon: Database,
-    items: [
-      "Supabase",
-      "Cloudflare D1",
-      "Git & GitHub",
-      "Vite",
-      "Figma",
-      "Framer Motion",
-    ],
-  },
-  {
-    category: "Beyond the UI",
-    icon: Layers3,
-    items: [
-      "Solana",
-      "Stellar",
-      "Celo",
-      "NEAR",
-      "Technical writing",
-      "API documentation",
-    ],
-  },
+const jobs = [
+  [
+    "2023 – Now",
+    "Freelance",
+    "Product design, development and technical writing",
+  ],
+  ["2022 – 23", "Pulse Digital Studio", "Junior frontend developer"],
+  ["2021 – 22", "Brightframe Media", "Content and social media writer"],
+  ["Education", "Federal University of Ekiti", "B.Sc. in Computer Science"],
 ];
-
-function Stack() {
-  return (
-    <section id="stack" className="surface-section">
-      <div className="page-width section">
-        <SectionHead title="My stack">
-          <div className="stack-links">
-            <a className="text-link" href="#github">
-              GitHub <ArrowRight size={16} />
-            </a>
-          </div>
-        </SectionHead>
-        <div className="stack-layout">
-          <div className="stack-grid">
-            {stacks.map(({ category, icon: Icon, items }) => (
-              <div key={category}>
-                <h3 className="stack-category mono">
-                  <Icon size={16} />
-                  {category}
-                </h3>
-                <div className="stack-items">
-                  {items.map((item, i) => (
-                    <motion.div
-                      {...reveal}
-                      transition={{ duration: 0.4, delay: i * 0.035 }}
-                      className="stack-item"
-                      key={item}
-                    >
-                      <Braces size={17} />
-                      <span>{item}</span>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-          <InteractiveTerminal />
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function About() {
   return (
     <section id="about" className="page-width section about-section">
       <div>
         <SectionHead title="About me" />
         <motion.div {...reveal} className="about-copy">
-          <p className="about-lead">
-            Builder. Writer. <em>Lagos‑made.</em>
-          </p>
           <p>
-            I started coding at 14. Now I build interfaces for startups and
-            communities, and write the technical guides I wish I’d had when I
+            I started coding at 14. These days I split my time between designing
+            products, building them and writing the guides I wish I’d had when I
             started.
           </p>
           <p>
-            My work often starts with a question. How can a shop owner protect
-            the naira price of a sale? How can a community find the right person
-            to contact?
+            Community Pulse came out of my own work in Web3. I kept asking
+            around for the person in charge of a collaboration, so I built a
+            directory.
           </p>
-          <p>
-            I like turning those questions into products people can try for
-            themselves.
-          </p>
-          <div className="about-stats">
-            <div>
-              <strong>
-                5<span>+</span>
-              </strong>
-              <span className="mono">YEARS BUILDING</span>
-            </div>
-            <div>
-              <strong>
-                20<span>+</span>
-              </strong>
-              <span className="mono">PROJECTS MADE</span>
-            </div>
-            <div>
-              <Globe2 size={27} />
-              <span className="mono">REMOTE-FRIENDLY</span>
-            </div>
-          </div>
+          <dl className="timeline">
+            {jobs.map(([time, team, role]) => (
+              <div key={team}>
+                <dt>{time}</dt>
+                <dd>
+                  <strong>{team}</strong>
+                  <span>{role}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </motion.div>
       </div>
       <motion.div {...reveal} className="portrait-column">
@@ -295,7 +200,7 @@ function About() {
           <span className="tape" aria-hidden="true" />
           <div className="portrait-caption mono">
             <span>ISRAEL JACKSON</span>
-            <span>6.52° N / 3.38° E</span>
+            <span>LAGOS, NG</span>
           </div>
         </div>
         <div className="portrait-note mono">
@@ -307,159 +212,164 @@ function About() {
   );
 }
 
-function Hackathons() {
+const tools = [
+  ["Design", "Figma, prototyping, design systems and accessibility"],
+  ["Development", "React, Next.js, TypeScript, Tailwind CSS and Supabase"],
+  ["Web3", "Wallet integration, Solana, Stellar, NEAR and Celo"],
+  ["Writing", "API references, onboarding guides and technical articles"],
+];
+function Toolkit() {
+  const [count, setCount] = useState<number | null>(null);
+  const [open, setOpen] = useState(() =>
+    ["#stack", "#github"].includes(location.hash),
+  );
+  useEffect(() => {
+    const sync = () => {
+      if (["#stack", "#github"].includes(location.hash)) setOpen(true);
+    };
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  useEffect(() => {
+    if (!open || count !== null) return;
+    const controller = new AbortController();
+    fetch("https://api.github.com/users/Jacksonx28", {
+      signal: controller.signal,
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (typeof data?.public_repos === "number") setCount(data.public_repos);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [open, count]);
   return (
-    <section id="hackathons" className="surface-section">
-      <div className="page-width section compact-section">
-        <SectionHead title="Hackathons">
-          <p>From the first prototype to the demo.</p>
-        </SectionHead>
-        <div className="hackathon-grid">
-          {hackathons.map((p, i) => (
-            <motion.article
-              {...reveal}
-              key={p.id}
-              transition={{ ...reveal.transition, delay: (i % 2) * 0.09 }}
-              className="hackathon-card"
+    <section id="stack" className="page-width toolkit">
+      <span id="github" className="gallery-anchor" aria-hidden="true" />
+      <h2>
+        <button
+          aria-expanded={open}
+          aria-controls="toolkit-content"
+          onClick={() => setOpen((v) => !v)}
+        >
+          <Code2 size={22} /> My toolkit &amp; GitHub <ChevronDown size={21} />
+        </button>
+      </h2>
+      <div hidden={!open} id="toolkit-content">
+        <div className="stack-layout">
+          <div>
+            <dl className="timeline">
+              {tools.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <a
+              href={github}
+              target="_blank"
+              rel="noreferrer"
+              className="text-link"
             >
-              <div className="eyebrow">
-                <Cpu size={16} /> Build 0{i + 1}
-              </div>
-              <h3>{p.name}</h3>
-              <p>{p.description}</p>
-              <div className="tag-row">
-                {p.stack.map((s) => (
-                  <Tag key={s}>{s}</Tag>
-                ))}
-              </div>
-              <div className="hackathon-bottom">
-                <span className="mono">{p.status}</span>
-                <ProjectDetails project={p}>
-                  <button className="text-link">
-                    Explore build <ArrowUpRight size={16} />
-                  </button>
-                </ProjectDetails>
-              </div>
-            </motion.article>
-          ))}
+              <Github size={18} />{" "}
+              {count !== null
+                ? count + " public repos on GitHub"
+                : "Find me on GitHub"}{" "}
+              <ArrowUpRight size={16} />
+            </a>
+          </div>
+          {open && <InteractiveTerminal />}
         </div>
       </div>
     </section>
   );
 }
 
+const bookmarksKey = "ij-reading-list";
+type Shelf = "Medium" | "X Thread" | "Saved";
 function Writing() {
+  const [shelf, setShelf] = useState<Shelf>("Medium");
+  const [saved, setSaved] = useState<string[]>(() => {
+    try {
+      const values = JSON.parse(localStorage.getItem(bookmarksKey) ?? "[]");
+      return articles
+        .filter((a) => Array.isArray(values) && values.includes(a.url))
+        .map((a) => a.url);
+    } catch {
+      return [];
+    }
+  });
+  const [temporary, setTemporary] = useState(false);
+  function toggle(url: string) {
+    const next = saved.includes(url)
+      ? saved.filter((s) => s !== url)
+      : [...saved, url];
+    setSaved(next);
+    try {
+      localStorage.setItem(bookmarksKey, JSON.stringify(next));
+    } catch {
+      setTemporary(true);
+    }
+  }
+  const visible = articles.filter((a) =>
+    shelf === "Saved" ? saved.includes(a.url) : a.platform === shelf,
+  );
   return (
     <section id="writing" className="page-width section">
       <SectionHead title="Writing">
-        <a
-          className="text-link"
-          href="https://medium.com/@Jacksonnn"
-          target="_blank"
-          rel="noreferrer"
-        >
-          More on Medium <ArrowUpRight size={17} />
-        </a>
-      </SectionHead>
-      <div className="writing-list">
-        {articles.map((a, i) => (
-          <motion.a
-            {...reveal}
-            href={a.url}
-            key={a.title}
-            target="_blank"
-            rel="noreferrer"
-            className="writing-row"
-            transition={{ ...reveal.transition, delay: i * 0.065 }}
-          >
-            <span className="writing-index mono">0{i + 1}</span>
-            <div>
-              <span className="eyebrow">{a.tag}</span>
-              <h3>{a.title}</h3>
-            </div>
-            <ArrowUpRight size={26} />
-          </motion.a>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function OpenSource() {
-  const [count, setCount] = useState(26);
-  const [live, setLive] = useState(false);
-  useEffect(() => {
-    const c = new AbortController();
-    const timeout = window.setTimeout(() => c.abort(), 5000);
-    fetch("https://api.github.com/users/Jacksonx28", { signal: c.signal })
-      .then((r) => {
-        if (!r.ok) throw Error("Unavailable");
-        return r.json();
-      })
-      .then((d) => {
-        if (typeof d.public_repos === "number") {
-          setCount(d.public_repos);
-          setLive(true);
-        }
-      })
-      .catch(() => {})
-      .finally(() => window.clearTimeout(timeout));
-    return () => {
-      c.abort();
-      window.clearTimeout(timeout);
-    };
-  }, []);
-  return (
-    <section id="github" className="github-section surface-section">
-      <div className="page-width section compact-section">
-        <div className="github-heading">
-          <div>
-            <div className="eyebrow">
-              <Github size={16} /> GITHUB
-            </div>
-            <h2>Open source</h2>
-          </div>
-          <a
-            className="text-link"
-            href={github}
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub profile <ArrowUpRight size={17} />
-          </a>
-        </div>
-        <div className="github-summary">
-          <strong>
-            {count}
-            <span className="mono">PUBLIC REPOSITORIES</span>
-          </strong>
-          <span className="mono">
-            {live ? "Synced with GitHub" : "GitHub snapshot · Dec 2026"}
-            <span className="status-dot" />
-          </span>
-        </div>
-        <div className="repo-grid">
-          {[projects[0], projects[2], projects[5]].map((p) => (
-            <a
-              key={p.id}
-              className="repo-card"
-              href={`${github}/${p.repo}`}
-              target="_blank"
-              rel="noreferrer"
+        <div className="filter-group" role="group" aria-label="Filter writing">
+          {(["Medium", "X Thread", "Saved"] as const).map((label) => (
+            <button
+              key={label}
+              aria-pressed={shelf === label}
+              onClick={() => setShelf(label)}
             >
-              <div>
-                <GitBranch size={17} />
-                <h3>{p.repo}</h3>
-                <ArrowUpRight size={16} />
-              </div>
-              <p>{p.description}</p>
-              <span className="mono">
-                <span className="language-dot" />
-                {p.id === "nandorrefund" ? "HTML" : "TypeScript"}
-              </span>
-            </a>
+              {shelf === label && (
+                <motion.span className="filter-pill" layoutId="shelf" />
+              )}
+              {label === "X Thread" ? "X threads" : label}
+              {label === "Saved" && saved.length > 0 ? " " + saved.length : ""}
+            </button>
           ))}
         </div>
+      </SectionHead>
+      <div aria-live="polite">
+        {visible.map((article, i) => {
+          const active = saved.includes(article.url);
+          return (
+            <motion.div
+              className="story"
+              key={article.url}
+              {...reveal}
+              transition={{ duration: 0.3, delay: i * 0.03 }}
+            >
+              <a href={article.url} target="_blank" rel="noreferrer">
+                <span className="mono">{article.platform}</span>
+                <h3>{article.title}</h3>
+                <ArrowUpRight size={22} />
+              </a>
+              <button
+                aria-label={
+                  (active ? "Remove bookmark for " : "Save ") + article.title
+                }
+                aria-pressed={active}
+                onClick={() => toggle(article.url)}
+                title={active ? "Remove bookmark" : "Save to this browser"}
+              >
+                <Bookmark size={20} fill={active ? "currentColor" : "none"} />
+              </button>
+            </motion.div>
+          );
+        })}
+        {!visible.length && (
+          <p className="shelf-empty">
+            Tap a bookmark on an article or thread to save it here.
+          </p>
+        )}
+        {temporary && (
+          <p>Bookmarks will only last until you refresh this page.</p>
+        )}
       </div>
     </section>
   );
@@ -481,21 +391,16 @@ function Contact() {
   return (
     <section id="contact" className="page-width section contact-section">
       <motion.div {...reveal}>
-        <div className="eyebrow">
-          <span className="status-dot" /> OPEN TO GOOD IDEAS
-        </div>
         <h2>
-          Let’s build
-          <br />
-          something <em>useful.</em>
+          Work <em>with me.</em>
         </h2>
-        <p>Have a product in mind or a team that needs a frontend engineer?</p>
+        <p>
+          I’m available for product design and full-stack engineering roles.
+        </p>
         <div className="actions">
           <Button asChild>
-            <a
-              href={`mailto:${email}?subject=Let%E2%80%99s%20build%20something`}
-            >
-              Start a conversation <ArrowUpRight {...iconProps} />
+            <a href={`mailto:${email}?subject=Working%20together`}>
+              Email Israel <ArrowUpRight {...iconProps} />
             </a>
           </Button>
           <Button variant="outline" onClick={copy}>
@@ -514,10 +419,6 @@ function Contact() {
           </span>
         </div>
       </motion.div>
-      <div className="contact-coordinates mono">
-        LAGOS, NIGERIA <ArrowLeftRight size={16} aria-hidden="true" /> WHEREVER
-        YOU ARE
-      </div>
     </section>
   );
 }
@@ -588,11 +489,11 @@ function CommandPalette({
       href: `#${id}`,
       type: "Section",
     })),
-    { label: "Explore hackathons", href: "#hackathons", type: "Section" },
+    { label: "Toolkit & GitHub", href: "#stack", type: "Section" },
     ...projects.map((p) => ({
       label: p.name,
-      href: p.url,
-      type: hackathons.includes(p) ? "Hackathon" : "Product",
+      href: p.url ?? "#project-" + p.id,
+      type: p.hackathon ? "Hackathon" : p.client ? "Client" : "Product",
     })),
     { label: "Download CV", href: "./israel-jackson-cv.pdf", type: "Document" },
   ].filter((i) =>
@@ -698,11 +599,9 @@ export default function App() {
       <main id="main">
         <Hero onLab={openLab} />
         <Featured />
-        <Stack />
         <About />
-        <Hackathons />
+        <Toolkit />
         <Writing />
-        <OpenSource />
         <Contact />
       </main>
       <Footer />

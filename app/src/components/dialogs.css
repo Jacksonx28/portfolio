@@ -151,7 +151,7 @@
   padding: 0.89rem 0;
   border-bottom: 1px solid var(--line);
   font-size: 1.4rem;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   font-weight: 570;
 }
 .mobile-nav-dialog nav a:hover {
@@ -209,8 +209,8 @@
 }
 .command-results a:hover,
 .command-results a:focus-visible {
-  background: #efe9fe;
-  color: #5030ab;
+  background: #e0edff;
+  color: #153c8c;
   outline: none;
 }
 .command-results a > .mono {
@@ -229,8 +229,8 @@
 
 /* Small, independent product demonstrations */
 .lab-dialog {
-  --result: #e7dfff;
-  --result-ink: #4925a9;
+  --result: #d6e6ff;
+  --result-ink: #164592;
 }
 .lab-dialog[data-mode="1"] {
   --result: #d0f2df;
@@ -384,7 +384,7 @@
   font-weight: 680;
   font-size: clamp(2.5rem, 4vw, 3.4rem);
   line-height: 1.12;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.025em;
 }
 .lab-outcome {
   font-size: 1rem;

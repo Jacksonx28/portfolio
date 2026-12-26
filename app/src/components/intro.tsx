@@ -20,7 +20,7 @@ import { Computer } from "./computer";
 
 export const nav = [
   ["Projects", "projects"],
-  ["Stack", "stack"],
+  ["Hackathons", "hackathons"],
   ["About", "about"],
   ["Writing", "writing"],
 ];
@@ -44,20 +44,34 @@ export function Header({
   const [active, setActive] = useState("");
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const sections = document.querySelectorAll<HTMLElement>("main > section");
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>("main > section"),
+    );
     const update = () => {
-      const y = window.innerHeight * 0.34;
-      const current = Array.from(sections).find((el) => {
+      const y = Math.max(135, window.innerHeight * 0.34);
+      const current = sections.find((el) => {
         const r = el.getBoundingClientRect();
         return r.top <= y && r.bottom > y;
       });
-      setActive(current?.id ?? "");
+      setActive(
+        current?.id === "projects" && current.dataset.filter === "Hackathons"
+          ? "hackathons"
+          : (current?.id ?? ""),
+      );
       setScrolled(window.scrollY > 28);
     };
     update();
+    const observer = new MutationObserver(update);
+    const gallery = document.getElementById("projects");
+    if (gallery)
+      observer.observe(gallery, {
+        attributes: true,
+        attributeFilter: ["data-filter"],
+      });
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
@@ -112,19 +126,17 @@ export function Header({
               Sections of Israel Jackson’s portfolio
             </DialogDescription>
             <nav aria-label="Mobile navigation">
-              {[
-                ...nav,
-                ["Hackathons", "hackathons"],
-                ["Contact", "contact"],
-              ].map(([name, id], i) => (
-                <a href={"#" + id} key={id} onClick={() => setOpen(false)}>
-                  <span className="mono" aria-hidden="true">
-                    0{i + 1}
-                  </span>
-                  {name}
-                  <ArrowUpRight size={23} />
-                </a>
-              ))}
+              {[...nav, ["Toolkit", "stack"], ["Contact", "contact"]].map(
+                ([name, id], i) => (
+                  <a href={"#" + id} key={id} onClick={() => setOpen(false)}>
+                    <span className="mono" aria-hidden="true">
+                      0{i + 1}
+                    </span>
+                    {name}
+                    <ArrowUpRight size={23} />
+                  </a>
+                ),
+              )}
             </nav>
             <Button
               onClick={() => {
@@ -170,7 +182,7 @@ export function Hero({ onLab }: { onLab: () => void }) {
       animate: { opacity: 1, y: 0 },
       transition: {
         duration: 0.58,
-        delay: index * 0.065,
+        delay: index * 0.04,
         ease: [0.2, 0.8, 0.2, 1] as const,
       },
     };
@@ -180,15 +192,21 @@ export function Hero({ onLab }: { onLab: () => void }) {
       <div className="page-width hero-inner">
         <div className="hero-copy">
           <motion.div {...enter(0)} className="availability">
-            <span className="status-dot" />
-            Available for work
+            <img src="./israel-portrait.jpg" alt="" width="46" height="46" />
+            <span>
+              <strong>Israel Jackson</strong>
+              <span className="hello-status">
+                <span className="status-dot" />
+                Available for work
+              </span>
+            </span>
           </motion.div>
           <h1>
-            <motion.span {...enter(1)}>Building apps</motion.span>{" "}
+            <motion.span {...enter(1)}>I design &amp; build</motion.span>{" "}
             <motion.span {...enter(2)}>
-              people{" "}
+              digital{" "}
               <em>
-                actually use.
+                products.
                 <svg
                   viewBox="0 0 340 18"
                   preserveAspectRatio="none"
@@ -209,8 +227,8 @@ export function Hero({ onLab }: { onLab: () => void }) {
             </motion.span>
           </h1>
           <motion.p {...enter(3)} className="hero-description">
-            I’m <strong>Israel Jackson</strong>, a frontend engineer, product
-            builder and technical writer based in Lagos, Nigeria.
+            I’m a product designer and full‑stack engineer in Lagos. I build
+            payment tools and platforms for online communities.
           </motion.p>
           <motion.div {...enter(4)} className="actions hero-actions">
             <Button asChild>

@@ -6,21 +6,10 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
+import { Lagoon } from "./lagoon";
 
 const computer = new URL("../computer.webp", import.meta.url).href;
 
-export function Spark({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 48 48"
-      className={className}
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M24 0C27 17 30.8 20.8 48 24 31 27 27 31 24 48 21 31 17 27 0 24 17 21 21 17 24 0Z" />
-    </svg>
-  );
-}
 function Face() {
   return (
     <svg
@@ -62,9 +51,7 @@ export function Computer({ onOpen }: { onOpen: () => void }) {
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.7, ease: [0.18, 1, 0.32, 1] }}
     >
-      <Spark className="spark spark-a" />
-      <Spark className="spark spark-b" />
-      <Spark className="spark spark-c" />
+      <Lagoon />
       <button
         className="computer-trigger"
         onClick={onOpen}
@@ -100,7 +87,7 @@ export function Computer({ onOpen }: { onOpen: () => void }) {
           </span>
         </motion.span>
         <span className="lab-note" aria-hidden="true">
-          Try my lab!
+          Try my demos
           <svg viewBox="0 0 98 72" fill="none">
             <path
               d="M90 8c-4 26-47 43-47 25 0-13 27-2 13 12C46 56 28 59 8 56M23 45 7 56l14 11"

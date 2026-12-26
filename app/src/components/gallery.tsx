@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
+import { useEffect, useRef, useState, type Ref } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
@@ -8,25 +8,45 @@ import {
   Github,
   X,
   PanelTopOpen,
-  MousePointer2,
+  Archive,
+  LayoutGrid,
+  List,
 } from "lucide-react";
-import { projects, products, hackathons, type Project } from "../data/projects";
+import {
+  projects,
+  featured,
+  hackathons,
+  clients,
+  type Project,
+} from "../data/projects";
 import {
   Dialog,
   DialogContent,
   DialogTitle,
   DialogDescription,
-  DialogTrigger,
 } from "./ui/dialog";
 import { Button } from "./ui/button";
 import { SectionHead, Tag } from "./section";
 const groups = {
-  Products: products,
+  Featured: featured,
   Hackathons: hackathons,
-  "All builds": projects,
+  Clients: clients,
+  All: projects,
 };
 type Filter = keyof typeof groups;
-
+const filters = Object.keys(groups) as Filter[];
+const filterLinks: Record<Filter, string> = {
+  Featured: "projects",
+  Hackathons: "hackathons",
+  Clients: "clients",
+  All: "all-builds",
+};
+function filterForHash() {
+  const hash = location.hash.slice(1);
+  const direct = filters.find((f) => filterLinks[f] === hash);
+  if (direct) return direct;
+  if (hash.startsWith("project-")) return "All";
+}
 function BuildDialog({
   project: p,
   prev,
@@ -44,7 +64,9 @@ function BuildDialog({
     <DialogContent className="build-dialog" ref={content}>
       <div className="build-header">
         <div aria-live="polite">
-          <p className="eyebrow">{p.tag}</p>
+          <p className="eyebrow">
+            {p.tag} · {p.year}
+          </p>
           <DialogTitle className="dialog-title">{p.name}</DialogTitle>
         </div>
         {prev && next && (
@@ -82,10 +104,11 @@ function BuildDialog({
             <p>{p.problem}</p>
           </div>
           <div>
-            <h3>The approach</h3>
+            <h3>What I built</h3>
             <p>{p.solution}</p>
           </div>
         </div>
+        <p className="project-credit">{p.role}</p>
         <div className="tag-row">
           {p.stack.map((s) => (
             <Tag key={s}>{s}</Tag>
@@ -96,48 +119,42 @@ function BuildDialog({
           {p.status}
         </p>
       </motion.div>
-      <div className="actions">
-        <Button asChild>
-          <a href={p.url} target="_blank" rel="noreferrer">
-            Open product <ArrowUpRight size={18} />
-          </a>
-        </Button>
-        <Button variant="outline" asChild>
-          <a
-            href={"https://github.com/Jacksonx28/" + p.repo}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Github size={17} /> Source code
-          </a>
-        </Button>
-      </div>
+      {(p.url || p.repo) && (
+        <div className="actions">
+          {p.url && (
+            <Button asChild>
+              <a href={p.url} target="_blank" rel="noreferrer">
+                Visit {p.name} <ArrowUpRight size={18} />
+              </a>
+            </Button>
+          )}
+          {p.repo && (
+            <Button variant="outline" asChild>
+              <a
+                href={"https://github.com/Jacksonx28/" + p.repo}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Github size={17} /> Source code
+              </a>
+            </Button>
+          )}
+        </div>
+      )}
     </DialogContent>
-  );
-}
-export function ProjectDetails({
-  project,
-  children,
-}: {
-  project: Project;
-  children: ReactNode;
-}) {
-  return (
-    <Dialog>
-      <DialogTrigger asChild>{children}</DialogTrigger>
-      <BuildDialog project={project} />
-    </Dialog>
   );
 }
 function Tile({
   p,
   index,
   open,
+  compact,
   ref,
 }: {
   p: Project;
   index: number;
   open: () => void;
+  compact: boolean;
   ref?: Ref<HTMLElement>;
 }) {
   const reduced = useReducedMotion();
@@ -147,14 +164,14 @@ function Tile({
       layout="position"
       id={"project-" + p.id}
       className="project-tile"
-      initial={reduced ? false : { opacity: 0, y: 24 }}
+      initial={reduced ? false : { opacity: 0, y: 13 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px 60px 0px" }}
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{
-        duration: 0.4,
+        duration: 0.28,
         ease: [0.22, 0.72, 0.32, 1],
-        delay: (index % 2) * 0.06,
+        delay: compact ? 0 : (index % 2) * 0.045,
       }}
     >
       <button
@@ -175,13 +192,13 @@ function Tile({
               src={"./previews/" + p.image + ".webp"}
               loading={index < 2 ? "eager" : "lazy"}
               alt=""
-              width="1348"
-              height="926"
+              width={p.featured || p.id === "payoutlatch" ? 1348 : 1440}
+              height={p.featured || p.id === "payoutlatch" ? 926 : 900}
             />
           </span>
         ) : (
           <span className="tile-glyph" aria-hidden="true">
-            <MousePointer2 size={58} />
+            <Archive size={32} />
             {p.name}
           </span>
         )}
@@ -196,36 +213,78 @@ function Tile({
               {p.name}
             </button>
           </h3>
-          <p>{p.tag}</p>
+          <p>{p.description}</p>
         </div>
-        <a
-          href={p.url}
-          target="_blank"
-          rel="noreferrer"
-          className="external-icon"
-          aria-label={"Visit " + p.name}
-          title={"Open " + p.name}
-        >
-          <ArrowUpRight size={23} />
-        </a>
+        {compact && <span className="year mono">{p.year}</span>}
+        {p.url ? (
+          <a
+            href={p.url}
+            target="_blank"
+            rel="noreferrer"
+            className="external-icon"
+            aria-label={"Visit " + p.name}
+            title={"Open " + p.name}
+          >
+            <ArrowUpRight size={23} />
+          </a>
+        ) : (
+          <button
+            className="external-icon"
+            onClick={open}
+            aria-label={"Read about " + p.name}
+          >
+            <ArrowRight size={20} />
+          </button>
+        )}
       </div>
     </motion.article>
   );
 }
 export function Featured() {
-  const [filter, setFilter] = useState<Filter>("Products");
+  const [filter, setFilter] = useState<Filter>(
+    () => filterForHash() ?? "Featured",
+  );
   const [query, setQuery] = useState("");
   const [searching, search] = useState(false);
   const [selected, select] = useState<Project | null>(null);
-  const [showAll, setShowAll] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const [limit, setLimit] = useState(6);
+  function changeFilter(next: Filter) {
+    setFilter(next);
+    setLimit(6);
+    window.history.replaceState(null, "", "#" + filterLinks[next]);
+  }
+  useEffect(() => {
+    function onHash() {
+      const next = filterForHash();
+      if (!next) return;
+      setFilter(next);
+      setLimit(location.hash.startsWith("#project-") ? projects.length : 6);
+      if (location.hash.startsWith("#project-")) {
+        const id = location.hash.slice(9);
+        window.requestAnimationFrame(() =>
+          document
+            .getElementById("project-" + id)
+            ?.scrollIntoView({ block: "start" }),
+        );
+      }
+      setQuery("");
+      search(false);
+    }
+    onHash();
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
   const openSearch = useRef<HTMLButtonElement>(null);
+  const priorFilter = useRef<Filter>("Featured");
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    if (searching) input.current?.focus();
+    if (searching) input.current?.focus({ preventScroll: true });
   }, [searching]);
   function closeSearch() {
     search(false);
     setQuery("");
+    changeFilter(priorFilter.current);
     requestAnimationFrame(() => openSearch.current?.focus());
   }
   const normalized = query.toLowerCase().replace(/\s/g, "");
@@ -240,22 +299,64 @@ export function Featured() {
         shown[(shown.indexOf(selected) + by + shown.length) % shown.length],
       );
   };
-  const visible = showAll || normalized ? shown : shown.slice(0, 6);
+  const visible = compact || normalized ? shown : shown.slice(0, limit);
   return (
-    <section id="projects" className="page-width section projects">
-      <SectionHead title="Selected projects">
+    <section
+      id="projects"
+      className="page-width section projects"
+      data-filter={filter}
+    >
+      {filters.slice(1).map((f) => (
+        <span
+          key={f}
+          className="gallery-anchor"
+          id={filterLinks[f]}
+          aria-hidden="true"
+        />
+      ))}
+      <SectionHead title="Projects">
+        <div className="gallery-actions">
+          <button
+            className="search-toggle"
+            aria-label={compact ? "Show grid" : "Show list"}
+            title={compact ? "Show grid" : "Show list"}
+            onClick={() => {
+              setLimit(6);
+              setCompact((v) => !v);
+            }}
+          >
+            {compact ? <LayoutGrid size={20} /> : <List size={22} />}
+          </button>
+          <button
+            className="search-toggle"
+            ref={openSearch}
+            aria-label="Search projects"
+            aria-expanded={searching}
+            onClick={() => {
+              if (searching) {
+                closeSearch();
+              } else {
+                priorFilter.current = filter;
+                changeFilter("All");
+                search(true);
+              }
+            }}
+          >
+            {searching ? <X size={19} /> : <Search size={19} />}
+          </button>
+        </div>
         <div className="explorer-tools">
           <div
             className="filter-group"
             role="group"
             aria-label="Filter projects"
           >
-            {(Object.keys(groups) as Filter[]).map((f) => (
+            {filters.map((f) => (
               <button
                 key={f}
                 onClick={() => {
-                  setFilter(f);
-                  setShowAll(true);
+                  if (searching) priorFilter.current = f;
+                  changeFilter(f);
                 }}
                 aria-pressed={f === filter}
               >
@@ -270,15 +371,6 @@ export function Featured() {
               </button>
             ))}
           </div>
-          <button
-            className="search-toggle"
-            ref={openSearch}
-            aria-label="Search projects"
-            aria-expanded={searching}
-            onClick={() => (searching ? closeSearch() : search(true))}
-          >
-            {searching ? <X size={19} /> : <Search size={19} />}
-          </button>
         </div>
       </SectionHead>
       <AnimatePresence>
@@ -321,20 +413,38 @@ export function Featured() {
             filter
           : "No matching builds here. Try another name or filter."}
       </p>
-      <div className="project-grid" id="all-builds">
+      <div className={"project-grid" + (compact ? " project-list" : "")}>
         <AnimatePresence mode="popLayout">
           {visible.map((p, i) => (
-            <Tile key={p.id} p={p} index={i} open={() => select(p)} />
+            <Tile
+              key={p.id}
+              p={p}
+              index={i}
+              compact={compact}
+              open={() => select(p)}
+            />
           ))}
         </AnimatePresence>
       </div>
+      {filter === "Featured" && !query && (
+        <button
+          className="text-link see-index"
+          onClick={() => {
+            setCompact(true);
+            changeFilter("All");
+            document.getElementById("projects")?.scrollIntoView();
+          }}
+        >
+          Browse all {projects.length} projects <ArrowRight size={18} />
+        </button>
+      )}
       {shown.length > visible.length && (
         <Button
           className="show-more"
           variant="outline"
-          onClick={() => setShowAll(true)}
+          onClick={() => setLimit((n) => n + 6)}
         >
-          More projects <ArrowRight size={18} />
+          Show {Math.min(6, shown.length - limit)} more <ArrowRight size={18} />
         </Button>
       )}
       <Dialog
