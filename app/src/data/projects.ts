@@ -11,7 +11,7 @@ export type Project = {
   problem: string;
   solution: string;
 };
-// Add a product here to include it in the explorer. The first six are the priority work.
+// Add a product here to include it in the explorer. The first six non-hackathon projects appear by default.
 export const projects: Project[] = [
   {
     id: "caparra",
@@ -141,6 +141,13 @@ export const projects: Project[] = [
       "A request board with simulated backing and completed-work attachments. Demo state stays in the browser.",
   },
 ];
+export const hackathons = projects.filter((project) =>
+  project.tag.startsWith("Hackathon"),
+);
+export const products = projects.filter(
+  (project) => !hackathons.includes(project),
+);
+
 export const articles = [
   {
     title: "Citrea: bringing ZK rollups and smart contracts to Bitcoin",

@@ -1,6 +1,6 @@
 # Israel Jackson — Portfolio
 
-A product-focused portfolio for Israel Jackson: frontend engineer, technical writer, and Lagos-based builder.
+Israel Jackson’s portfolio brings together his frontend work, hackathon builds and technical writing.
 
 React 19, Vite, TypeScript, Tailwind CSS 4, Motion 12, shadcn/ui patterns with Radix Dialog, and Lucide icons.
 
@@ -25,15 +25,12 @@ The source is in `app/`. Vite builds to `dist/`. The build script also copies th
 
 Edit **`app/src/data/projects.ts`**. Add the name, description, live URL, public repository slug, status, technologies, problem, and approach. Put a current screenshot in `public/previews/` as WebP, and reference its filename without the extension in `image`.
 
-The first six entries are featured products. Keep the requested order: Caparra, Sentenza, Community Pulse, SupplyNaira, Cuota, NANDorRefund. Hackathon entries use a `tag` starting with `Hackathon`. They appear in the explorer's Hackathons filter and in the dedicated build-lab section. The featured limit and labels can be changed in `main.tsx` when expanding the collection.
+The gallery shows the first six products by default. Their order is Caparra, Sentenza, Community Pulse, SupplyNaira, Cuota and NANDorRefund. Use the More projects button to reveal additional entries. To put work in the Hackathons filter and the dedicated hackathon section, start its tag with `Hackathon`.
 
-The product lab in `app/src/components/product-lab.tsx` is an illustrative interface demonstration, not a protocol simulation. It never connects wallets or sends transactions.
+## Design and interactions
 
-## Content and accessibility
-
-- Profile, experience, contact links, and CV come from Israel's supplied portfolio.
-- Product previews are screenshots of the actual public apps; testnet/devnet/demo statuses are explicit.
-- GitHub public repository count updates from the unauthenticated public API with a dated fallback.
-- Testimonials, client quotes, GitHub stars and contribution counts are not invented.
-- Dialogs support keyboard focus, Escape and focus restoration. Featured-product tabs support arrow keys, Home and End. Motion respects reduced-motion preferences.
-- CV download, email links, copy email, mobile navigation, command palette (Ctrl/Cmd K), project filters/search, and product-lab states are functional.
+- Edit the palette and fonts in `app/src/styles.css`. The site bundles Latin WOFF2 files. Their licenses are in `public/font-licenses.txt`.
+- The glass navigation, Lagos clock and intro live in `app/src/components/intro.tsx`. The smiling computer and its pointer tracking live in `computer.tsx`. Visitors can click the computer or the Product lab link to try three simplified demos. They use example amounts and never move funds.
+- `gallery.tsx` controls the filters, search, responsive project previews and previous/next controls. The diagonal arrows lead to the live apps. Preview images and names open project details.
+- Press Ctrl+K or Cmd+K for quick navigation, Tab to move through links, Enter to activate the highlighted item and Escape to dismiss a dialog. The site respects reduced-motion preferences.
+- The Stack section includes a code panel with profile, product and contact views. The GitHub section uses a public repository count with a fallback when the API is unavailable.
