@@ -11,7 +11,6 @@ import {
   Search,
   ChevronRight,
   ChevronDown,
-  Bookmark,
 } from "lucide-react";
 import { Button } from "./components/ui/button";
 import {
@@ -20,7 +19,9 @@ import {
   DialogTitle,
   DialogDescription,
 } from "./components/ui/dialog";
-import { projects, featured, articles } from "./data/projects";
+import { projects, featured } from "./data/projects";
+import { Writing } from "./components/writing";
+import { CopyField, copyText } from "./components/copy";
 import { ProductLab } from "./components/product-lab";
 import { Header, Hero, Brand, nav } from "./components/intro";
 import { Featured } from "./components/gallery";
@@ -42,7 +43,7 @@ function InteractiveTerminal() {
             <i />
             <i />
           </span>
-          <span>israel.ts</span>
+          <span>jackson.ts</span>
           <Code2 size={15} />
         </div>
         <div className="terminal-code" aria-live="polite">
@@ -59,20 +60,21 @@ function InteractiveTerminal() {
                   <div className="comment">// Lagos, Nigeria</div>
                   <div>
                     <span className="syntax-purple">export const</span>{" "}
-                    <span className="syntax-blue">israel</span> = {"{"}
+                    <span className="syntax-blue">jackson</span> = {"{"}
                   </div>
                   <div className="indent">
                     role: <span className="green">'Full-stack engineer'</span>,
                   </div>
                   <div className="indent">
-                    also: <span className="green">'Product designer'</span>,
+                    also: <span className="green">'Designer & writer'</span>,
                   </div>
                   <div className="indent">
                     stack: [<span className="green">'React'</span>,{" "}
                     <span className="green">'TypeScript'</span>],
                   </div>
                   <div className="indent">
-                    focus: <span className="green">'Payments & Web3'</span>,
+                    focus: <span className="green">'Crypto & client work'</span>
+                    ,
                   </div>
                   <div className="indent">
                     available: <span className="syntax-purple">true</span>
@@ -114,7 +116,7 @@ function InteractiveTerminal() {
                   <div className="indent">
                     to:{" "}
                     <a href={`mailto:${email}`} className="green">
-                      '{email}'
+                      'Email Jackson'
                     </a>
                     ,
                   </div>
@@ -166,9 +168,9 @@ function About() {
         <SectionHead title="About me" />
         <motion.div {...reveal} className="about-copy">
           <p>
-            I started coding at 14. These days I split my time between designing
-            products, building them and writing the guides I wish I’d had when I
-            started.
+            I started coding at 14. These days, I might spend a morning
+            designing a client’s storefront and an afternoon writing about how I
+            built a Solana app.
           </p>
           <p>
             Community Pulse came out of my own work in Web3. I kept asking
@@ -192,14 +194,14 @@ function About() {
         <div className="portrait-frame">
           <img
             src="./israel-portrait.jpg"
-            alt="Israel Jackson"
+            alt="Jackson"
             loading="lazy"
             width="720"
             height="960"
           />
           <span className="tape" aria-hidden="true" />
           <div className="portrait-caption mono">
-            <span>ISRAEL JACKSON</span>
+            <span>JACKSON</span>
             <span>LAGOS, NG</span>
           </div>
         </div>
@@ -286,107 +288,18 @@ function Toolkit() {
   );
 }
 
-const bookmarksKey = "ij-reading-list";
-type Shelf = "Medium" | "X Thread" | "Saved";
-function Writing() {
-  const [shelf, setShelf] = useState<Shelf>("Medium");
-  const [saved, setSaved] = useState<string[]>(() => {
-    try {
-      const values = JSON.parse(localStorage.getItem(bookmarksKey) ?? "[]");
-      return articles
-        .filter((a) => Array.isArray(values) && values.includes(a.url))
-        .map((a) => a.url);
-    } catch {
-      return [];
-    }
-  });
-  const [temporary, setTemporary] = useState(false);
-  function toggle(url: string) {
-    const next = saved.includes(url)
-      ? saved.filter((s) => s !== url)
-      : [...saved, url];
-    setSaved(next);
-    try {
-      localStorage.setItem(bookmarksKey, JSON.stringify(next));
-    } catch {
-      setTemporary(true);
-    }
-  }
-  const visible = articles.filter((a) =>
-    shelf === "Saved" ? saved.includes(a.url) : a.platform === shelf,
-  );
-  return (
-    <section id="writing" className="page-width section">
-      <SectionHead title="Writing">
-        <div className="filter-group" role="group" aria-label="Filter writing">
-          {(["Medium", "X Thread", "Saved"] as const).map((label) => (
-            <button
-              key={label}
-              aria-pressed={shelf === label}
-              onClick={() => setShelf(label)}
-            >
-              {shelf === label && (
-                <motion.span className="filter-pill" layoutId="shelf" />
-              )}
-              {label === "X Thread" ? "X threads" : label}
-              {label === "Saved" && saved.length > 0 ? " " + saved.length : ""}
-            </button>
-          ))}
-        </div>
-      </SectionHead>
-      <div aria-live="polite">
-        {visible.map((article, i) => {
-          const active = saved.includes(article.url);
-          return (
-            <motion.div
-              className="story"
-              key={article.url}
-              {...reveal}
-              transition={{ duration: 0.3, delay: i * 0.03 }}
-            >
-              <a href={article.url} target="_blank" rel="noreferrer">
-                <span className="mono">{article.platform}</span>
-                <h3>{article.title}</h3>
-                <ArrowUpRight size={22} />
-              </a>
-              <button
-                aria-label={
-                  (active ? "Remove bookmark for " : "Save ") + article.title
-                }
-                aria-pressed={active}
-                onClick={() => toggle(article.url)}
-                title={active ? "Remove bookmark" : "Save to this browser"}
-              >
-                <Bookmark size={20} fill={active ? "currentColor" : "none"} />
-              </button>
-            </motion.div>
-          );
-        })}
-        {!visible.length && (
-          <p className="shelf-empty">
-            Tap a bookmark on an article or thread to save it here.
-          </p>
-        )}
-        {temporary && (
-          <p>Bookmarks will only last until you refresh this page.</p>
-        )}
-      </div>
-    </section>
-  );
-}
-
 function Contact() {
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 2400);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopied(true);
-      setError(false);
-      window.setTimeout(() => setCopied(false), 2500);
-    } catch {
-      setError(true);
-    }
+    const ok = await copyText(email);
+    setCopied(ok);
+    setError(!ok);
   }
   return (
     <section id="contact" className="page-width section contact-section">
@@ -395,12 +308,13 @@ function Contact() {
           Work <em>with me.</em>
         </h2>
         <p>
-          I’m available for product design and full-stack engineering roles.
+          I’m available for client projects, full-stack roles and technical
+          writing.
         </p>
         <div className="actions">
           <Button asChild>
             <a href={`mailto:${email}?subject=Working%20together`}>
-              Email Israel <ArrowUpRight {...iconProps} />
+              Email Jackson <ArrowUpRight {...iconProps} />
             </a>
           </Button>
           <Button variant="outline" onClick={copy}>
@@ -409,13 +323,9 @@ function Contact() {
           </Button>
         </div>
         <div className="contact-email">
-          <a href={`mailto:${email}`}>{email}</a>
+          {error && <CopyField value={email} label="Email address" />}
           <span role="status" className="mono">
-            {error
-              ? "Copy unavailable — use the email link above."
-              : copied
-                ? "Ready to paste."
-                : ""}
+            {copied ? "Ready to paste." : ""}
           </span>
         </div>
       </motion.div>
@@ -456,14 +366,13 @@ function Footer() {
               <path d="M3 2h5.9l4.7 6.6L19.4 2H22l-7.1 8.2L22.8 22h-6l-5.2-7.5L5 22H2.4l8-9.2zm3.4 1.8L17.8 20h1.6L8 3.8Z" />
             </svg>
           </a>
-          <a href={`mailto:${email}`} aria-label="Email">
+          <a href={`mailto:${email}`} aria-label="Email Jackson">
             <Mail size={19} />
           </a>
         </div>
       </div>
       <div className="page-width footer-bottom mono">
-        <span>© {new Date().getFullYear()} Israel Jackson</span>
-        <span>Made in Lagos</span>
+        <span>© {new Date().getFullYear()} Jackson</span>
         <a href="#home">
           BACK TO TOP <ArrowUpRight size={13} />
         </a>
@@ -535,7 +444,7 @@ function CommandPalette({
             <a
               key={i.label}
               href={i.href}
-              download={i.type === "Document" || undefined}
+              download={i.type === "Document" ? "Jackson-CV.pdf" : undefined}
               target={i.href.startsWith("http") ? "_blank" : undefined}
               rel="noreferrer"
               onClick={() => setOpen(false)}

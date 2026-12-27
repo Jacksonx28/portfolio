@@ -1,4 +1,4 @@
-# Israel Jackson — Portfolio
+# Jackson — Portfolio
 
 [serjackson.xyz](https://serjackson.xyz) showcases my product design, full-stack engineering and technical writing from Lagos, Nigeria.
 
@@ -25,9 +25,9 @@ Edit the `projects` array in **`app/src/data/projects.ts`**. Copy a similar entr
 
 ## Other updates
 
-- Edit `articles` in the same data file for Medium posts and X threads. Saved links stay in the visitor’s browser.
-- Update the intro and glass navigation in `app/src/components/intro.tsx`. Work history, toolkit, writing and contact are in `app/src/App.tsx`. The toolkit requests the public repository count from GitHub when opened.
-- Change colors and fonts in `app/src/styles.css`. The site bundles WOFF2 files with licenses in `public/font-licenses.txt`. Replace the portrait, CV, favicon and social preview in `public/`.
+- Add published Medium posts and X threads at the top of `articles` in the same data file. Use the canonical article URL. An optional `product` matching the project name adds the article to its detail view. The Share and Save controls live in `app/src/components/writing.tsx`. Bookmarks use the visitor’s browser storage.
+- Update the intro and glass navigation in `app/src/components/intro.tsx`. Work history, toolkit and contact are in `app/src/App.tsx`. The toolkit requests the public repository count from GitHub when opened.
+- Change colors and fonts in `app/src/styles.css`. The theme switch defaults to light and remembers the visitor’s last choice. Night colors and the animated bridge scene are in `app/src/components/night.css`. The site bundles WOFF2 files with licenses in `public/font-licenses.txt`. Replace the portrait, CV, favicon and social preview in `public/`.
 - The interactive computer, Lagos illustration and three demos live in `computer.tsx`, `lagoon.tsx` and `product-lab.tsx` under `app/src/components/`. The demos use example amounts and never move funds.
 - Press Ctrl+K or Cmd+K to find sections or projects. Tab through results, Enter to open, Escape to close. The site respects reduced motion preferences.
 

@@ -219,6 +219,7 @@
 }
 .hero p.hero-description {
   width: min(97%, 28em);
+  text-wrap: balance;
   font-size: clamp(1.1rem, 1.51vw, 1.32rem);
   line-height: 1.56;
   color: var(--muted);
