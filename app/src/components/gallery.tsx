@@ -15,6 +15,7 @@ import {
 import {
   projects,
   featured,
+  articles,
   hackathons,
   clients,
   type Project,
@@ -57,28 +58,33 @@ function BuildDialog({
   next?: () => void;
 }) {
   const content = useRef<HTMLDivElement>(null);
+  const article = articles.find((a) => a.product === p.name);
   useEffect(() => {
     if (content.current) content.current.scrollTop = 0;
   }, [p]);
   return (
-    <DialogContent className="build-dialog" ref={content}>
-      <div className="build-header">
-        <div aria-live="polite">
-          <p className="eyebrow">
-            {p.tag} · {p.year}
-          </p>
-          <DialogTitle className="dialog-title">{p.name}</DialogTitle>
-        </div>
-        {prev && next && (
-          <div className="build-nav">
-            <button aria-label="Previous project" onClick={prev}>
-              <ArrowLeft size={20} />
-            </button>
-            <button aria-label="Next project" onClick={next}>
-              <ArrowRight size={20} />
-            </button>
-          </div>
-        )}
+    <DialogContent
+      className="build-dialog"
+      ref={content}
+      toolbar={
+        <>
+          <p className="eyebrow">{p.tag}</p>
+          {prev && next && (
+            <div className="build-nav">
+              <button aria-label="Previous project" onClick={prev}>
+                <ArrowLeft size={20} />
+              </button>
+              <button aria-label="Next project" onClick={next}>
+                <ArrowRight size={20} />
+              </button>
+            </div>
+          )}
+        </>
+      }
+    >
+      <div className="build-header" aria-live="polite">
+        <DialogTitle className="dialog-title">{p.name}</DialogTitle>
+        <span className="mono">{p.year}</span>
       </div>
       <motion.div
         key={p.id}
@@ -119,7 +125,7 @@ function BuildDialog({
           {p.status}
         </p>
       </motion.div>
-      {(p.url || p.repo) && (
+      {(p.url || p.repo || article) && (
         <div className="actions">
           {p.url && (
             <Button asChild>
@@ -138,6 +144,16 @@ function BuildDialog({
                 <Github size={17} /> Source code
               </a>
             </Button>
+          )}
+          {article && (
+            <a
+              href={article.url}
+              target="_blank"
+              rel="noreferrer"
+              className="text-link"
+            >
+              Read on Medium <ArrowUpRight size={17} />
+            </a>
           )}
         </div>
       )}

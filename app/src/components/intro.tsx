@@ -7,6 +7,8 @@ import {
   Globe2,
   Menu,
   Command,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { Button } from "./ui/button";
 import {
@@ -27,10 +29,41 @@ export const nav = [
 
 export function Brand() {
   return (
-    <a className="brand" href="#home" aria-label="Israel Jackson home">
+    <a className="brand" href="#home" aria-label="Jackson home">
       <img src="./favicon.svg" alt="" width="36" height="36" />
-      Israel Jackson
+      Jackson
     </a>
+  );
+}
+function ThemeSwitch() {
+  const [dark, setDark] = useState(
+    () => document.documentElement.dataset.theme === "dark",
+  );
+  function switchTheme() {
+    const theme = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", dark ? "#dfedff" : "#0d162e");
+    setDark(!dark);
+    try {
+      localStorage.setItem("jackson-theme", theme);
+    } catch {
+      /* The switch still works without storage. */
+    }
+  }
+  const label = dark ? "Switch to light mode" : "Switch to dark mode";
+  return (
+    <button
+      type="button"
+      className="theme-switch"
+      title={label}
+      aria-label={label}
+      onClick={switchTheme}
+    >
+      <Moon className="theme-moon" size={19} aria-hidden />
+      <Sun className="theme-sun" size={21} aria-hidden />
+    </button>
   );
 }
 export function Header({
@@ -103,6 +136,7 @@ export function Header({
         >
           <Command size={16} />K
         </button>
+        <ThemeSwitch />
         <Button size="sm" asChild>
           <a href="#contact">
             Let’s talk <ArrowUpRight size={18} />
@@ -120,10 +154,12 @@ export function Header({
               <Menu size={24} />
             </Button>
           </DialogTrigger>
-          <DialogContent className="mobile-nav-dialog">
-            <DialogTitle>Explore</DialogTitle>
+          <DialogContent
+            className="mobile-nav-dialog"
+            toolbar={<DialogTitle>Explore</DialogTitle>}
+          >
             <DialogDescription className="sr-only">
-              Sections of Israel Jackson’s portfolio
+              Sections of Jackson’s portfolio
             </DialogDescription>
             <nav aria-label="Mobile navigation">
               {[...nav, ["Toolkit", "stack"], ["Contact", "contact"]].map(
@@ -194,7 +230,7 @@ export function Hero({ onLab }: { onLab: () => void }) {
           <motion.div {...enter(0)} className="availability">
             <img src="./israel-portrait.jpg" alt="" width="46" height="46" />
             <span>
-              <strong>Israel Jackson</strong>
+              <strong>Hi, I’m Jackson</strong>
               <span className="hello-status">
                 <span className="status-dot" />
                 Available for work
@@ -227,8 +263,9 @@ export function Hero({ onLab }: { onLab: () => void }) {
             </motion.span>
           </h1>
           <motion.p {...enter(3)} className="hero-description">
-            I’m a product designer and full‑stack engineer in Lagos. I build
-            payment tools and platforms for online communities.
+            I’m a product designer, full-stack engineer and writer in Lagos. I
+            build crypto products and take client projects from design to
+            launch.
           </motion.p>
           <motion.div {...enter(4)} className="actions hero-actions">
             <Button asChild>
@@ -237,7 +274,7 @@ export function Hero({ onLab }: { onLab: () => void }) {
               </a>
             </Button>
             <Button asChild variant="outline">
-              <a href="./israel-jackson-cv.pdf" download>
+              <a href="./israel-jackson-cv.pdf" download="Jackson-CV.pdf">
                 Download CV <Download size={17} />
               </a>
             </Button>

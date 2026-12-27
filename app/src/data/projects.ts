@@ -266,21 +266,6 @@ export const projects: Project[] = [
       "I built three levels of timed puzzles with a shuffle control, hints and a board that responds to the screen size.",
   },
   {
-    id: "degen-lifestyles",
-    name: "Degen Lifestyles",
-    tag: "Community · Web3",
-    year: "2025",
-    role: "Design & frontend development",
-    client: true,
-    description: "Explore the work of a creator collective.",
-    stack: ["React", "TypeScript", "Web3"],
-    status: "Archived site",
-    problem:
-      "Creators, traders and builders needed a public place to explain what they were doing together.",
-    solution:
-      "I organised the site around the people in the collective, their work and the routes for new members to get involved.",
-  },
-  {
     id: "vistacraft",
     name: "Vistacraft Homes",
     tag: "Property · Lagos",
@@ -321,7 +306,19 @@ export const hackathons = projects
   .sort((a, b) => (a.hackathon ?? 0) - (b.hackathon ?? 0));
 export const clients = projects.filter((p) => p.client);
 
-export const articles = [
+export type Article = {
+  title: string;
+  platform: "Medium" | "X Thread";
+  url: string;
+  product?: string;
+};
+export const articles: Article[] = [
+  {
+    title: "The naira price you quote is the naira price you keep",
+    platform: "Medium",
+    product: "Caparra",
+    url: "https://medium.com/@Jacksonnn/the-naira-price-you-quote-is-the-naira-price-you-keep-8cf60fb7a6e6",
+  },
   {
     title: "Citrea: Bringing ZK Rollups and Smart Contracts to Bitcoin",
     platform: "Medium",
@@ -341,11 +338,6 @@ export const articles = [
     title: "Why ZK Proofs Are the Biggest Shift in Blockchain Since Ethereum",
     platform: "X Thread",
     url: "https://x.com/kingjackson_eth/status/2056751882916307359",
-  },
-  {
-    title: "Introducing Mittaria Origin",
-    platform: "Medium",
-    url: "https://medium.com/@Jacksonnn/introducing-mittaria-origin-b721bad26d1e",
   },
   {
     title: "NFTs Are Not Dead — You’re Just Looking in the Wrong Place",

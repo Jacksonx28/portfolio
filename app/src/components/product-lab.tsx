@@ -69,10 +69,15 @@ export function ProductLab({
           : "0 / 100";
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="lab-dialog" data-mode={mode}>
-        <div className="eyebrow">
-          <Cpu size={16} /> PRODUCT LAB
-        </div>
+      <DialogContent
+        className="lab-dialog"
+        data-mode={mode}
+        toolbar={
+          <div className="eyebrow">
+            <Cpu size={16} /> PRODUCT LAB
+          </div>
+        }
+      >
         <DialogTitle className="dialog-title">Try a product.</DialogTitle>
         <DialogDescription className="dialog-description">
           Three interactive demos. All amounts are examples.
