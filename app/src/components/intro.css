@@ -701,3 +701,31 @@
     display: none;
   }
 }
+
+/* The original button stays in place, including its focus and pointer target. */
+.glass-signature {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 0.7rem 0.65rem rgb(29 61 154 / 15%));
+}
+.computer-trigger .face-track {
+  opacity: var(--smile, 1);
+}
+.computer-trigger .computer-tilt {
+  opacity: var(--crt, 1);
+}
+.computer-trigger .lab-note {
+  opacity: var(--note, 1);
+}
+.computer-trigger::before {
+  opacity: var(--ground, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-signature {
+    display: none;
+  }
+}

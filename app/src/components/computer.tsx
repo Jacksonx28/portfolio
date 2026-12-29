@@ -7,6 +7,7 @@ import {
   useTransform,
 } from "motion/react";
 import { Lagoon } from "./lagoon";
+import { GlassSignature } from "./glass-signature";
 
 const computer = new URL("../computer.webp", import.meta.url).href;
 
@@ -86,6 +87,7 @@ export function Computer({ onOpen }: { onOpen: () => void }) {
             </span>
           </span>
         </motion.span>
+        <GlassSignature />
         <span className="lab-note" aria-hidden="true">
           Try my demos
           <svg viewBox="0 0 98 72" fill="none">
