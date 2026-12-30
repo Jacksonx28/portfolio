@@ -1,0 +1,339 @@
+.motion-work {
+  border-top: 1px solid var(--line);
+}
+.reel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.1rem, 2vw, 2rem);
+}
+.reel-card {
+  text-align: left;
+  border-radius: 1.3rem;
+}
+.reel-cover {
+  --color: 16 176 104;
+  --deep: #011610;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1 / 1.1;
+  border-radius: 1.3rem;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(
+      ellipse 48% 12% at 50% 84%,
+      rgb(var(--color) / 0.26),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 54% 48% at 47% 48%,
+      rgb(var(--color) / 0.24),
+      transparent
+    ),
+    linear-gradient(
+      148deg,
+      rgb(var(--color) / 0.52),
+      transparent 37% 68%,
+      rgb(var(--color) / 0.31)
+    ),
+    var(--deep);
+}
+.reel-cover.moonpay {
+  --color: 146 52 255;
+  --deep: #16042f;
+}
+.reel-cover.gemini {
+  --color: 255 90 14;
+  --deep: #290c03;
+}
+.reel-cover::before {
+  content: "";
+  position: absolute;
+  width: 46%;
+  height: 3%;
+  border-radius: 50%;
+  top: 82%;
+  background: #0009;
+  filter: blur(7px);
+}
+.reel-time {
+  position: absolute;
+  bottom: 1.1rem;
+  right: 1.2rem;
+  font-size: 0.8rem;
+  color: #fffe;
+}
+.reel-orbit {
+  position: relative;
+  width: 69%;
+  aspect-ratio: 1;
+  mix-blend-mode: screen;
+  transition: transform 0.5s var(--ease);
+}
+.reel-orbit img,
+.reel-orbit canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.reel-orbit canvas {
+  opacity: 0;
+}
+.reel-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 1rem;
+  color: var(--muted);
+}
+.reel-caption strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font: 620 clamp(1.5rem, 2.1vw, 2rem)/1.12 var(--display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.reel-start {
+  display: grid;
+  place-items: center;
+  padding-left: 2px;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.reel-card:is(:hover, :focus-visible) .reel-start {
+  background: var(--ink);
+  color: var(--paper);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .reel-card:hover .reel-orbit {
+    transform: scale(1.055);
+  }
+}
+.film-track::after {
+  content: "";
+  display: block;
+  height: 245vh;
+  height: 245svh;
+}
+.film-stage {
+  position: sticky;
+  top: 6.5rem;
+}
+.film-stage .section-head {
+  margin-bottom: 1.35rem;
+}
+.reel-scrub {
+  display: block;
+  position: relative;
+  margin-inline: auto;
+  width: min(100%, max(31rem, (100svh - 18rem) * 1.856));
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #040706;
+  color: white;
+}
+.reel-scrub video {
+  width: 100%;
+  display: block;
+  aspect-ratio: 1600/862;
+}
+.reel-play {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.58rem;
+  padding: 0.73rem 1rem;
+  border-radius: 2rem;
+  border: 1px solid #fff5;
+  background: #101522bb;
+  font-weight: 560;
+  font-size: 0.9rem;
+}
+.reel-scrub:hover .reel-play {
+  background: #101522;
+}
+.reel-track {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  height: 4px;
+  background: #ffffff47;
+}
+.reel-track span {
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform-origin: left;
+}
+.film-controls,
+.film-controls div,
+.film-controls span {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+.film-controls {
+  margin-top: 0.8rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--muted);
+  row-gap: 0.45rem;
+}
+.film-controls button {
+  border-bottom: 2px solid transparent;
+  font-weight: 600;
+  min-height: 2.9rem;
+}
+.film-controls button:is(:hover, [aria-pressed="true"]) {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.film-controls span {
+  gap: 0.4rem;
+  font-size: 0.92rem;
+}
+.dialog-content.film-dialog.with-toolbar {
+  width: min(72rem, 94vw);
+  padding: 0;
+  border-radius: 1.25rem;
+}
+.film-dialog .dialog-toolbar {
+  margin: 0;
+  padding: 0.65rem 1.25rem;
+}
+.film-dialog video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1600/862;
+  max-height: calc(88dvh - 4.1rem);
+  background: black;
+}
+.film-dialog h2 span {
+  margin-left: 0.58rem;
+  font: 500 0.98rem var(--body);
+  color: var(--muted);
+}
+@media (min-width: 56.01rem) and (max-width: 68rem) {
+  .navbar {
+    grid-template-columns: auto 1fr auto;
+  }
+  .navbar .desktop-nav {
+    gap: 1.15rem;
+    justify-self: center;
+  }
+}
+@media (max-width: 46rem) {
+  .reel-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+  .reel-cover {
+    aspect-ratio: 1.28;
+  }
+  .reel-orbit {
+    width: min(57%, 20rem);
+  }
+  .reel-cover::before {
+    top: 86%;
+  }
+  .motion-work .section-head {
+    gap: 0.75rem;
+  }
+  .motion-work .filter-group button {
+    padding-inline: 0.78rem;
+    font-size: 0.9rem;
+  }
+  .film-stage {
+    top: 5.5rem;
+    padding-top: clamp(0.25rem, (100svh - 60vw - 20rem)/2, 6rem);
+  }
+  .reel-play {
+    font-size: 0.8rem;
+    bottom: 0.7rem;
+    left: 0.7rem;
+    padding: 0.45rem 0.75rem;
+    gap: 0.35rem;
+  }
+  .reel-play svg {
+    width: 0.8rem;
+  }
+  .film-controls div {
+    gap: 1rem;
+  }
+  .film-dialog .dialog-toolbar h2 {
+    font-size: 1.35rem;
+  }
+  .film-dialog .dialog-toolbar h2 span {
+    display: block;
+    font-size: 0.85rem;
+    margin: 0;
+  }
+}
+@media (max-width: 23rem) {
+  .motion-work .filter-group button {
+    padding-inline: 0.55rem;
+    font-size: 0.83rem;
+  }
+  .motion-work .section-head h2 {
+    font-size: 1.8rem;
+  }
+}
+@media (max-height: 32rem) and (orientation: landscape) {
+  .film-stage {
+    top: 5rem;
+    padding-top: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 11rem;
+    gap: 0.7rem;
+  }
+  .film-stage .section-head {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    margin: 0;
+  }
+  .film-stage h2,
+  .film-controls span {
+    display: none;
+  }
+  .film-stage .filter-group button {
+    padding-inline: 0.58rem;
+    font-size: 0.78rem;
+  }
+  .film-stage .reel-scrub {
+    grid-column: 1;
+    grid-row: 1/3;
+    max-height: calc(100svh - 6rem);
+  }
+  .film-stage video {
+    max-height: calc(100svh - 6rem);
+    object-fit: contain;
+  }
+  .film-controls {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    align-self: start;
+  }
+  .film-controls div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+  }
+  .film-controls button {
+    min-height: 2.2rem;
+  }
+}

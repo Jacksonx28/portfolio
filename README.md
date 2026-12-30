@@ -23,6 +23,12 @@ Edit the `projects` array in **`app/src/data/projects.ts`**. Copy a similar entr
 - Set `hackathon` to a number to control the order under [Hackathons](https://serjackson.xyz/#hackathons). PayoutLatch and BackNext come first. Set `client: true` for [Clients](https://serjackson.xyz/#clients). Projects can belong to more than one group.
 - All projects appear in [All](https://serjackson.xyz/#all-builds). The grid shows six at a time. The list shows all results. Search covers project names, topics, status, descriptions and tools.
 
+## Motion
+
+The Motion section at `#motion` lives in `app/src/components/motion-work.tsx`. Each cover uses a static WebP and two sizes of a 9-column, 8-row sprite sheet in `app/src/components/reels/`. Frames run left to right, then top to bottom. Visitors with reduced motion or data saving enabled get the still images and can play films on request.
+
+The player and scroll view share the same files in `public/motion/`. Use H.264 MP4 with fast start, stereo AAC, 60 fps and short keyframe intervals for responsive seeking. Update the film list and cover colors when adding a new study. The build copies these files into `motion/` for static hosting.
+
 ## Other updates
 
 - Add published Medium posts and X threads at the top of `articles` in the same data file. Use the canonical article URL. An optional `product` matching the project name adds the article to its detail view. The Share and Save controls live in `app/src/components/writing.tsx`. Bookmarks use the visitor’s browser storage.

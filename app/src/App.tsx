@@ -25,6 +25,7 @@ import { CopyField, copyText } from "./components/copy";
 import { ProductLab } from "./components/product-lab";
 import { Header, Hero, Brand, nav } from "./components/intro";
 import { Featured } from "./components/gallery";
+import { MotionWork } from "./components/motion-work";
 import { SectionHead, reveal } from "./components/section";
 const email = "israeljackson854@gmail.com";
 const github = "https://github.com/Jacksonx28";
@@ -508,6 +509,7 @@ export default function App() {
       <main id="main">
         <Hero onLab={openLab} />
         <Featured />
+        <MotionWork />
         <About />
         <Toolkit />
         <Writing />
