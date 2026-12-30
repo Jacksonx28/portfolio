@@ -23,6 +23,7 @@ import { Computer } from "./computer";
 export const nav = [
   ["Projects", "projects"],
   ["Hackathons", "hackathons"],
+  ["Motion", "motion"],
   ["About", "about"],
   ["Writing", "writing"],
 ];
