@@ -546,3 +546,13 @@
     padding: 0.13rem;
   }
 }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-grid:not(.project-list) .tile-image:hover .browser-window {
+    transform: perspective(900px) translateY(-3%)
+      rotateX(calc(-4deg * var(--aim-y, 0)))
+      rotateY(calc(6deg * var(--aim-x, 0))) scale(1.035);
+    transform-origin: center;
+    transition-duration: 0.25s;
+  }
+}
