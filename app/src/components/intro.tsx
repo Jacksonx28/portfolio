@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
+import { useEffect, useState, type MouseEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowDown,
@@ -53,6 +54,23 @@ function ThemeSwitch() {
       /* The switch still works without storage. */
     }
   }
+  function revealTheme(event: MouseEvent<HTMLButtonElement>) {
+    if (
+      !document.startViewTransition ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      switchTheme();
+      return;
+    }
+    const { left, top, width, height } =
+      event.currentTarget.getBoundingClientRect();
+    const root = document.documentElement;
+    root.style.setProperty(
+      "--theme-origin",
+      `${left + width / 2}px ${top + height / 2}px`,
+    );
+    document.startViewTransition(() => flushSync(switchTheme));
+  }
   const label = dark ? "Switch to light mode" : "Switch to dark mode";
   return (
     <button
@@ -60,7 +78,7 @@ function ThemeSwitch() {
       className="theme-switch"
       title={label}
       aria-label={label}
-      onClick={switchTheme}
+      onClick={revealTheme}
     >
       <Moon className="theme-moon" size={19} aria-hidden />
       <Sun className="theme-sun" size={21} aria-hidden />

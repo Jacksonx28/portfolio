@@ -1,5 +1,7 @@
 /// <reference types="vite/client" />
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
+import { aimPreview } from "../lib/preview-motion";
 import { ArrowDown, Play } from "lucide-react";
 import {
   Dialog,
@@ -10,6 +12,14 @@ import {
 import { SectionHead } from "./section";
 
 const films = [
+  { id: "spendin", brand: "Spendin", title: "Amethyst", length: "0:21" },
+  {
+    id: "neona",
+    brand: "Neona",
+    title: "Interwoven",
+    length: "0:17",
+    ratio: "16 / 9",
+  },
   { id: "prest", brand: "Prest", title: "Crystal Pulse", length: "0:22" },
   { id: "moonpay", brand: "MoonPay", title: "Cut Glass", length: "0:20" },
   { id: "gemini", brand: "Gemini", title: "Interlock", length: "0:20" },
@@ -197,6 +207,7 @@ function FilmScrubber({ film, play }: { film: Film; play: () => void }) {
         playsInline
         preload="auto"
         ref={ref}
+        style={{ aspectRatio: film.ratio }}
         src={source(film)}
         onError={() => setFailed(true)}
         aria-hidden="true"
@@ -216,7 +227,7 @@ export function MotionWork() {
   const [playing, setPlaying] = useState<Film | null>(null);
   const [scrub, setScrub] = useState(false);
   const [selected, setSelected] = useState(films[0]);
-  const [still, setStill] = useState(false);
+  const [still, setStill] = useState(true);
   const track = useRef<HTMLDivElement>(null);
   const reposition = useRef(false);
   useEffect(() => {
@@ -299,10 +310,21 @@ export function MotionWork() {
                       }}
                     >
                       {f.brand}
+                      {f === selected && (
+                        <motion.span
+                          className="film-marker"
+                          layoutId="film-marker"
+                          transition={{
+                            type: "spring",
+                            stiffness: 420,
+                            damping: 35,
+                          }}
+                        />
+                      )}
                     </button>
                   ))}
                 </div>
-                <span>
+                <span className="film-hint">
                   <ArrowDown size={16} /> Scroll to scrub
                 </span>
               </div>
@@ -313,6 +335,7 @@ export function MotionWork() {
                 <button
                   key={film.id}
                   className="reel-card"
+                  onPointerMove={still ? undefined : aimPreview}
                   type="button"
                   onClick={() => setPlaying(film)}
                   aria-label={
@@ -359,6 +382,7 @@ export function MotionWork() {
               controls
               playsInline
               src={source(playing)}
+              style={{ aspectRatio: playing.ratio }}
               aria-label={playing.brand + " film"}
             />
           </DialogContent>

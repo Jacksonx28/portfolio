@@ -25,9 +25,9 @@ Edit the `projects` array in **`app/src/data/projects.ts`**. Copy a similar entr
 
 ## Motion
 
-The Motion section at `#motion` lives in `app/src/components/motion-work.tsx`. Each cover uses a static WebP and two sizes of a 9-column, 8-row sprite sheet in `app/src/components/reels/`. Frames run left to right, then top to bottom. Visitors with reduced motion or data saving enabled get the still images and can play films on request.
+The Motion section at `#motion` lives in `app/src/components/motion-work.tsx`. Spendin and Neona lead the grid, followed by Prest, MoonPay and Gemini. Each cover uses a static WebP and two sizes of a 9-column, 8-row sprite sheet in `app/src/components/reels/`. Frames run left to right, then top to bottom. Visitors with reduced motion or data saving enabled get the still images and can play films on request.
 
-The player and scroll view share the same files in `public/motion/`. Use H.264 MP4 with fast start, stereo AAC, 60 fps and short keyframe intervals for responsive seeking. Update the film list and cover colors when adding a new study. The build copies these files into `motion/` for static hosting.
+The player and scroll view share the same files in `public/motion/`. Use H.264 MP4 with fast start, stereo AAC, 60 fps and short keyframe intervals for responsive seeking. Update the film list and cover colors when adding a new study. Set the optional `ratio` field for films other than 1600 × 862 so the scroll position stays stable as the video loads. The build copies these files into `motion/` for static hosting.
 
 ## Other updates
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type Ref } from "react";
+import { aimPreview } from "../lib/preview-motion";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
@@ -192,6 +193,7 @@ function Tile({
     >
       <button
         className="tile-image"
+        onPointerMove={compact || reduced ? undefined : aimPreview}
         aria-label={"Explore " + p.name}
         aria-haspopup="dialog"
         data-product={p.id}

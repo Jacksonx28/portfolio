@@ -702,3 +702,39 @@ footer {
     transform: none;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    animation: theme-wipe 0.48s var(--ease) both;
+  }
+  @keyframes theme-wipe {
+    from {
+      clip-path: circle(0 at var(--theme-origin));
+    }
+    to {
+      clip-path: circle(145% at var(--theme-origin));
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .portrait-column .portrait-frame {
+      animation: pin-photo linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+    }
+    @keyframes pin-photo {
+      from {
+        rotate: -9deg;
+        translate: 0 1.6rem;
+      }
+      to {
+        rotate: 0deg;
+        translate: 0 0;
+      }
+    }
+  }
+}
